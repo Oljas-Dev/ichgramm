@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+import createServer from "http";
 import { connectToDatabase } from "./db/config.js";
 
 import authRouter from "./routes/auth.js";
@@ -16,6 +17,7 @@ import likePost from "./routes/likePost.js";
 import searchUsers from "./routes/search.js";
 import followUser from "./routes/follow.js";
 import mediaRouter from "./routes/media.js";
+import { Server } from "socket.io";
 
 const app = express();
 const port = process.env.PORT || 3333;
@@ -53,6 +55,14 @@ app.use("/unfollow", followUser);
 app.use("/followers", followUser);
 app.use("/media", mediaRouter);
 
+// creatibg server
+const httpServer = createServer(app);
+const io = new Server(httpServer);
+
+io.on("connection", (socket) => {
+  console.log(`User connected: user id - ${socket.id}`);
+});
+
 connectToDatabase()
   .then(() => {
     console.log("Database connection established");
@@ -65,3 +75,5 @@ connectToDatabase()
     console.error("Application startup failed:", error);
     process.exit(1);
   });
+
+httpServer.listen();
