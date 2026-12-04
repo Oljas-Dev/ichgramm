@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import createServer from "http";
+import { createServer } from "node:http";
 import { connectToDatabase } from "./db/config.js";
 
 import authRouter from "./routes/auth.js";
@@ -55,7 +55,7 @@ app.use("/unfollow", followUser);
 app.use("/followers", followUser);
 app.use("/media", mediaRouter);
 
-// creatibg server
+// creating server
 const httpServer = createServer(app);
 const io = new Server(httpServer);
 
@@ -75,5 +75,3 @@ connectToDatabase()
     console.error("Application startup failed:", error);
     process.exit(1);
   });
-
-httpServer.listen();
