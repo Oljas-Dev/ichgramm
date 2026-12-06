@@ -95,9 +95,9 @@ export default function Search() {
             key={user._id}
             onClick={() => handleUserClick(user?._id)}
           >
-            {user?.avatar ? (
+            {user?.avatarUrl ? (
               <AvatarImage
-                src={`${fetchUrl}${user?.avatar}`}
+                src={`${fetchUrl}${user?.avatarUrl}`}
                 alt={`${user?.username}'s name`}
                 width={28}
               />

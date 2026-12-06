@@ -74,7 +74,7 @@ export default function UserPost({
         />
         <PostImageContainer onClick={() => openPost(post._id)}>
           <PostImage
-            src={`http://localhost:3333${post.image}`}
+            src={`s3://ichgramm-media/${post.imageUrl}`}
             alt={`post-${i}`}
           />
         </PostImageContainer>

@@ -51,7 +51,7 @@ export default function Explore() {
         {posts.map((post) => (
           <img
             key={post._id}
-            src={`${fetchUrl}${post.image}`}
+            src={`${fetchUrl}${post.imageUrl}`}
             alt={post.description || "Post"}
             onClick={() => openPost(post._id)}
           />

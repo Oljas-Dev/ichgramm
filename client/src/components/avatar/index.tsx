@@ -22,9 +22,9 @@ export default function Avatar({
 
   return (
     <>
-      {user?.avatar ? (
+      {user?.avatarUrl ? (
         <Image
-          src={`${fetchUrl}${user?.avatar}`}
+          src={`${fetchUrl}${user?.avatarUrl}`}
           alt={`${user?.username}'s name`}
           width={size}
         />

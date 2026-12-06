@@ -14,6 +14,7 @@ export interface Post {
   _id: string;
   description: string;
   image: string;
+  imageUrl: string;
   likes: LikeTypes[];
   isFollowing: boolean;
   user: User;

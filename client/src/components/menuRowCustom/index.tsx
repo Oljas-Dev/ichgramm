@@ -19,7 +19,7 @@ export default function MenuRowCustom() {
       current?.split("/")[1] === user?._id) ||
     false;
 
-  const avatar = user?.avatar;
+  const avatar = user?.avatarUrl;
   const username = user?.username;
 
   function handleProfileClick() {

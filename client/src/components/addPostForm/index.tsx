@@ -129,9 +129,9 @@ export default function AddPostForm({
 
         <TextareaGroup vertical gap={16}>
           <ProfileRowContainer>
-            {user?.avatar ? (
+            {user?.avatarUrl ? (
               <AvatarImage
-                src={`${fetchUrl}${user?.avatar}`}
+                src={`${fetchUrl}${user?.avatarUrl}`}
                 alt={`${user?.username}'s name`}
                 width={28}
               />

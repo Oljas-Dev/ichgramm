@@ -32,6 +32,8 @@ export default function Homepage() {
     dispatch(fetchAllPosts("posts"));
   }, [dispatch]);
 
+  console.log(data);
+
   return (
     <PostGroup>
       <PostsContainer>

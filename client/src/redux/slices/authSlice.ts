@@ -9,7 +9,8 @@ import { fetchUrl } from "../../variables/commonVariables";
 export interface User {
   username: string;
   fullname: string;
-  avatar?: string;
+  avatar: string;
+  avatarUrl?: string;
   website?: string;
   about?: string;
   createdAt?: string;

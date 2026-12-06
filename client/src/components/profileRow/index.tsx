@@ -26,7 +26,7 @@ export default function ProfileRow({
   const navigate = useNavigate();
 
   const memberSince = getMemberDuration(createdAt);
-  const avatar = post?.user?.avatar;
+  const avatar = post?.user?.avatarUrl;
   const username = post?.user?.username;
   const isFollowing = post?.isFollowing;
   const isOwner = post?.isOwner;
