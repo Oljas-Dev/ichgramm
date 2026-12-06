@@ -1,6 +1,5 @@
 import styled from "styled-components";
 import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
-import { fetchUrl } from "../../variables/commonVariables";
 import { useEffect } from "react";
 import {
   fetchAllPosts,
@@ -21,6 +20,7 @@ const ImageGrid = styled.div`
     display: block;
     margin-bottom: 4px;
     break-inside: avoid;
+    cursor: pointer;
   }
 
   @media (max-width: 1000px) {
@@ -51,7 +51,7 @@ export default function Explore() {
         {posts.map((post) => (
           <img
             key={post._id}
-            src={`${fetchUrl}${post.imageUrl}`}
+            src={post.imageUrl}
             alt={post.description || "Post"}
             onClick={() => openPost(post._id)}
           />

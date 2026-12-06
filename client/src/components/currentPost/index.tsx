@@ -29,12 +29,13 @@ export default function CurrentPost({ follow = true }: { follow?: boolean }) {
   const [curretnPostId, setCurrentPostId] = useState<string | undefined>("");
   const currentPost = useAppSelector((state) => state.postsLoader.postById);
 
-  console.log(currentPost);
-
   const dispatch = useAppDispatch();
   const likes = currentPost?.likes.length;
+  const imageUrl = currentPost?.imageUrl || undefined;
 
   if (!currentPost) throw Error("Could not find this post");
+  // if (!imageUrl)
+  //   throw Error("Could not find this post");
 
   const showModal = (id: string | undefined) => {
     setIsModalOpen(true);
@@ -58,7 +59,7 @@ export default function CurrentPost({ follow = true }: { follow?: boolean }) {
       </ModalBackdrop>
       <CurrentPostContainer>
         <CurrentImageContainer justify="center" align="center">
-          <CurrentPostImg src={currentPost.imageUrl} alt="current post image" />
+          <CurrentPostImg src={imageUrl} alt="current post image" />
         </CurrentImageContainer>
 
         <CurrentPostInfo vertical>

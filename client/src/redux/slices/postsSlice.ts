@@ -45,6 +45,7 @@ const initialState: PostsState = {
   postById: {
     description: "",
     image: "",
+    imageUrl: "",
     likes: [],
     comments: [],
     createdAt: "",

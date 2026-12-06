@@ -32,6 +32,7 @@ export default function Messages() {
             "Fullstack web-developer with hands on experience in Node.js, React.js, Typescript, MongoDB",
           website: "medets.dev",
           avatarUrl: "/avatars/e568b824-8304-42d9-a2aa-de0d7bd91a26.png",
+          avatar: "",
         },
         message:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",

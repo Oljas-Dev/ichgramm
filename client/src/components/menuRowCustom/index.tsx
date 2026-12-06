@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
 import { closeModal } from "../../redux/slices/modalSlice";
 import { PicturePlaceholder } from "../../styles/common";
-import { fetchUrl } from "../../variables/commonVariables";
 import { AvatarImage, ProfileRowContainer } from "../profileRow/styles";
 
 export default function MenuRowCustom() {
@@ -30,11 +29,7 @@ export default function MenuRowCustom() {
   return (
     <ProfileRowContainer $profile onClick={handleProfileClick}>
       {avatar ? (
-        <AvatarImage
-          src={`${fetchUrl}${avatar}`}
-          alt={`${username}'s name`}
-          width={28}
-        />
+        <AvatarImage src={avatar} alt={`${username}'s name`} width={28} />
       ) : (
         <PicturePlaceholder $profile>
           {username.toUpperCase()}

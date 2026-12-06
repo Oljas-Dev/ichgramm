@@ -33,7 +33,6 @@ import { ErrorP, PicturePlaceholder } from "../../styles/common";
 import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
 import { closeModal } from "../../redux/slices/modalSlice";
 import { AvatarImage, ProfileRowContainer } from "../profileRow/styles";
-import { fetchUrl } from "../../variables/commonVariables";
 
 interface AddPostFormProps {
   handleSubmit: UseFormHandleSubmit<CreatePostFormValues>;
@@ -131,7 +130,7 @@ export default function AddPostForm({
           <ProfileRowContainer>
             {user?.avatarUrl ? (
               <AvatarImage
-                src={`${fetchUrl}${user?.avatarUrl}`}
+                src={user?.avatarUrl}
                 alt={`${user?.username}'s name`}
                 width={28}
               />

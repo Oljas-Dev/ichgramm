@@ -3,7 +3,6 @@ import { getMemberDuration } from "../../helpers/getMemberDuration";
 import { PicturePlaceholder } from "../../styles/common";
 import PostFollowButton from "../postFollowButton";
 import type { Post } from "../../redux/slices/postsSlice";
-import { fetchUrl } from "../../variables/commonVariables";
 import { AvatarImage, ProfileRowContainer, UserSinceP } from "./styles";
 import { useNavigate } from "react-router-dom";
 import { useAppDispatch } from "../../hooks/hooks";
@@ -41,11 +40,7 @@ export default function ProfileRow({
   return (
     <ProfileRowContainer onClick={handleProfileClick}>
       {avatar ? (
-        <AvatarImage
-          src={`${fetchUrl}${avatar}`}
-          alt={`${username}'s name`}
-          width={28}
-        />
+        <AvatarImage src={avatar} alt={`${username}'s name`} width={28} />
       ) : (
         <PicturePlaceholder>{username[0].toUpperCase()}</PicturePlaceholder>
       )}

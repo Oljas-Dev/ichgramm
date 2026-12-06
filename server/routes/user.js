@@ -1,6 +1,7 @@
 import express from "express";
 import User from "./../models/User.js";
 import authenticateJWT from "../middleware/authMiddleware.js";
+import { getImageUrl } from "../helpers/s3.js";
 
 const router = express.Router();
 
@@ -12,12 +13,17 @@ router.get("/current", authenticateJWT, async (req, res) => {
       _id: userId,
     });
 
+    const avatarUrl = post.user.avatar?.startsWith("avatars/")
+      ? await getImageUrl(post.user.avatar)
+      : null;
+
     const currentUser = {
       fullname: user.fullname,
       username: user.username,
       website: user.website,
       about: user.about,
       avatar: user.avatar,
+      avatarUrl,
       createdAt: user.createdAt,
       _id: user._id,
     };

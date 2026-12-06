@@ -6,7 +6,6 @@ import {
   clearSearchResults,
   searchUsers,
 } from "../../redux/slices/searchUsersSlice";
-import { fetchUrl } from "../../variables/commonVariables";
 import { AvatarImage, ProfileRowContainer } from "../profileRow/styles";
 import { PicturePlaceholder } from "../../styles/common";
 import { Flex } from "antd";
@@ -97,7 +96,7 @@ export default function Search() {
           >
             {user?.avatarUrl ? (
               <AvatarImage
-                src={`${fetchUrl}${user?.avatarUrl}`}
+                src={user?.avatarUrl}
                 alt={`${user?.username}'s name`}
                 width={28}
               />
