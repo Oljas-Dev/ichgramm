@@ -13,8 +13,8 @@ router.get("/current", authenticateJWT, async (req, res) => {
       _id: userId,
     });
 
-    const avatarUrl = post.user.avatar?.startsWith("avatars/")
-      ? await getImageUrl(post.user.avatar)
+    const avatarUrl = user.avatar?.startsWith("avatars/")
+      ? await getImageUrl(user.avatar)
       : null;
 
     const currentUser = {
