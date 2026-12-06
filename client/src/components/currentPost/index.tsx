@@ -29,6 +29,8 @@ export default function CurrentPost({ follow = true }: { follow?: boolean }) {
   const [curretnPostId, setCurrentPostId] = useState<string | undefined>("");
   const currentPost = useAppSelector((state) => state.postsLoader.postById);
 
+  console.log(currentPost);
+
   const dispatch = useAppDispatch();
   const likes = currentPost?.likes.length;
 
@@ -56,10 +58,7 @@ export default function CurrentPost({ follow = true }: { follow?: boolean }) {
       </ModalBackdrop>
       <CurrentPostContainer>
         <CurrentImageContainer justify="center" align="center">
-          <CurrentPostImg
-            src={`http://localhost:3333${currentPost.image}`}
-            alt="current post image"
-          />
+          <CurrentPostImg src={currentPost.imageUrl} alt="current post image" />
         </CurrentImageContainer>
 
         <CurrentPostInfo vertical>

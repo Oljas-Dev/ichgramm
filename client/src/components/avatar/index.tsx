@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import type { User } from "../../redux/slices/authSlice";
 import { PicturePlaceholder } from "../../styles/common";
-import { fetchUrl } from "../../variables/commonVariables";
 
 const Image = styled.img`
   border-radius: 50%;
@@ -24,7 +23,7 @@ export default function Avatar({
     <>
       {user?.avatarUrl ? (
         <Image
-          src={`${fetchUrl}${user?.avatarUrl}`}
+          src={user?.avatarUrl}
           alt={`${user?.username}'s name`}
           width={size}
         />

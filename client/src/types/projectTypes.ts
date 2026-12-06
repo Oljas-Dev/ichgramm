@@ -14,6 +14,7 @@ export interface commentsTypes {
 export interface currentPostType {
   description: string;
   image: string;
+  imageUrl: string | null;
   likes: LikeTypes[];
   comments: commentsTypes[];
   createdAt: string;

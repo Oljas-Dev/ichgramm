@@ -4,6 +4,9 @@ import Comment from "../models/Comment.js";
 import Like from "../models/Like.js";
 import Follow from "../models/Follow.js";
 import authenticateJWT from "../middleware/authMiddleware.js";
+import { getImageUrl } from "../helpers/s3.js";
+
+import mongoose from "mongoose";
 
 const router = express.Router();
 
@@ -12,9 +15,9 @@ router.get("/:postId", authenticateJWT, async (req, res) => {
   const currentUserId = req.user.id;
 
   try {
-    if (!postId) {
-      return res.status(404).json({
-        message: "Wrong post id",
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+      return res.status(400).json({
+        message: "Invalid post ID",
       });
     }
 
@@ -29,21 +32,52 @@ router.get("/:postId", authenticateJWT, async (req, res) => {
       });
     }
 
-    const comments = await Comment.find({ postId }).populate({
-      path: "commentBy",
-      select: "username fullname avatar",
-    });
+    const imageUrl = post.image.startsWith("posts/")
+      ? await getImageUrl(post.image)
+      : null;
 
-    const likes = await Like.find({ postId });
+    const avatarUrl = post.user.avatar?.startsWith("avatars/")
+      ? await getImageUrl(post.user.avatar)
+      : null;
 
-    const isFollowing = await Follow.exists({
-      follower: currentUserId,
-      following: post.user._id,
-    });
+    const [comments, likes, isFollowing] = await Promise.all([
+      Comment.find({ postId }).populate({
+        path: "commentBy",
+        select: "username fullname avatar",
+      }),
+      Like.find({ postId }),
+      Follow.exists({
+        follower: currentUserId,
+        following: post.user._id,
+      }),
+    ]);
+
+    const commentsWithUrls = await Promise.all(
+      comments.map(async (comment) => {
+        const avatarUrl = comment.commentBy?.avatar?.startsWith("avatars/")
+          ? await getImageUrl(comment.commentBy.avatar)
+          : null;
+
+        return {
+          ...comment.toObject(),
+          commentBy: comment.commentBy
+            ? {
+                ...comment.commentBy.toObject(),
+                avatarUrl,
+              }
+            : null,
+        };
+      }),
+    );
 
     const postWithComments = {
       ...post.toObject(),
-      comments,
+      imageUrl,
+      user: {
+        ...post.user.toObject(),
+        avatarUrl,
+      },
+      comments: commentsWithUrls,
       likes,
       isFollowing: Boolean(isFollowing),
       isOwner: post.user._id.toString() === currentUserId.toString(),

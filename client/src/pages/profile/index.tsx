@@ -18,7 +18,6 @@ import {
 } from "./styles";
 import type { currentPostType } from "../../types/projectTypes";
 import { setModal } from "../../redux/slices/modalSlice";
-import { fetchUrl } from "../../variables/commonVariables";
 import {
   fetchPostById,
   fetchProfilePage,
@@ -76,16 +75,14 @@ export default function ProfilePage() {
 
       <PicturesContainer>
         {pictures?.map((picture: currentPostType) => {
+          if (!picture.imageUrl) return "Did not get image url";
           return (
             <Link
               to="#"
               onClick={() => handlePost(picture._id)}
               key={picture._id}
             >
-              <ImageContainer
-                src={`${fetchUrl}${picture.image}`}
-                alt={picture._id}
-              />
+              <ImageContainer src={picture.imageUrl} alt={picture._id} />
             </Link>
           );
         })}

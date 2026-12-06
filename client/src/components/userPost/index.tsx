@@ -73,10 +73,7 @@ export default function UserPost({
           userId={post.user._id}
         />
         <PostImageContainer onClick={() => openPost(post._id)}>
-          <PostImage
-            src={`s3://ichgramm-media/${post.imageUrl}`}
-            alt={`post-${i}`}
-          />
+          <PostImage src={post.imageUrl} alt={`post-${i}`} />
         </PostImageContainer>
       </Flex>
 
