@@ -31,7 +31,7 @@ export default function LoginForm() {
 
   async function submit(data: LoginFormValues) {
     try {
-      const response = await axios.post(`${api}/auth/login`, data);
+      const response = await api.post("/auth/login", data);
 
       const token = response.data.token;
 
