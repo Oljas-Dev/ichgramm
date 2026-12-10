@@ -45,6 +45,8 @@ export default function EditProfile() {
   const navigate = useNavigate();
 
   const submit: SubmitHandler<UpdateUserTypes> = async (data) => {
+    console.log("Client data: ", data);
+
     try {
       await dispatch(
         updateUserProfile({
@@ -148,7 +150,6 @@ export default function EditProfile() {
           type="file"
           accept="image/*"
           {...register("avatar", {
-            required: "Please select an image",
             validate: {
               fileSize: (files) =>
                 !files?.[0] ||
