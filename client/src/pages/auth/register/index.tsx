@@ -35,10 +35,7 @@ export default function SignUp() {
 
   async function submit(data: SignUpFormValues) {
     try {
-      const response = await axios.post<SignUpFormValues>(
-        `${api}/auth/register`,
-        data,
-      );
+      const response = await api.post<SignUpFormValues>("/auth/register", data);
       if (!response.data?.token) return "Token was not created";
 
       toast.success("New user was successfully created!");
