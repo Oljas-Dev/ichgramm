@@ -43,14 +43,32 @@ export default function SignUp() {
       reset();
       navigate("/");
     } catch (err) {
-      if (axios.isAxiosError<ApiError>(err)) {
-        toast.error(`Failed to create user: ${err.response?.data.message}`);
-        console.error("Failed to create user: ", err.response?.data.message);
-        console.error("Response status: ", err.response?.status);
+      if (axios.isAxiosError(err)) {
+        console.error("Axios error:", err.message);
+        console.error("Request URL:", err.config?.url);
+        console.error("Response status:", err.response?.status);
+        console.error("Response data:", err.response?.data);
+
+        toast.error(
+          err.response?.data?.message ||
+            err.response?.data?.error ||
+            err.message ||
+            "Something went wrong",
+        );
       } else {
-        throw err;
+        console.error("Unexpected error:", err);
       }
     }
+
+    // catch (err) {
+    //   if (axios.isAxiosError<ApiError>(err)) {
+    //     toast.error(`Failed to create user: ${err.response?.data.message}`);
+    //     console.error("Failed to create user: ", err.response?.data.message);
+    //     console.error("Response status: ", err.response?.status);
+    //   } else {
+    //     throw err;
+    //   }
+    // }
   }
 
   return (
