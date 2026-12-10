@@ -16,7 +16,7 @@ import type { ApiError } from "../../pages/auth/register";
 import FormDivider from "../divider/FormDivider";
 import { getUser, setToken } from "../../redux/slices/authSlice";
 import { useAppDispatch } from "../../hooks/hooks";
-import { homepageUrl } from "../../variables/commonVariables";
+import { fetchUrl } from "../../variables/commonVariables";
 
 export default function LoginForm() {
   const {
@@ -31,7 +31,7 @@ export default function LoginForm() {
 
   async function submit(data: LoginFormValues) {
     try {
-      const response = await axios.post(`${homepageUrl}/auth/login`, data);
+      const response = await axios.post(`${fetchUrl}/auth/login`, data);
 
       const token = response.data.token;
 
