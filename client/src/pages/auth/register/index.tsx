@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { homepageUrl } from "../../../variables/commonVariables";
 
 export interface SignUpFormValues {
   username: string;
@@ -35,7 +36,7 @@ export default function SignUp() {
   async function submit(data: SignUpFormValues) {
     try {
       const response = await axios.post<SignUpFormValues>(
-        "http://localhost:3333/auth/register",
+        `${homepageUrl}/auth/register`,
         data,
       );
       if (!response.data?.token) return "Token was not created";
