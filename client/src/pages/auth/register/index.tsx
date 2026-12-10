@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import { fetchUrl } from "../../../variables/commonVariables";
+import api from "../../../rootUrl";
 
 export interface SignUpFormValues {
   username: string;
@@ -36,7 +36,7 @@ export default function SignUp() {
   async function submit(data: SignUpFormValues) {
     try {
       const response = await axios.post<SignUpFormValues>(
-        `${fetchUrl}/auth/register`,
+        `${api}/auth/register`,
         data,
       );
       if (!response.data?.token) return "Token was not created";
