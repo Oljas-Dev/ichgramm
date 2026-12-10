@@ -22,15 +22,14 @@ import { Server } from "socket.io";
 const app = express();
 const port = process.env.PORT || 3333;
 
+const allowedOrigins = ["http://localhost:5173", "https://ichgramm.vercel.app"];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://ichgramm.vercel.app/",
-      "https://ichgramm-1cro.onrender.com",
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   }),
 );
 
@@ -58,14 +57,6 @@ app.use("/follow", followUser);
 app.use("/unfollow", followUser);
 app.use("/followers", followUser);
 app.use("/media", mediaRouter);
-
-// creating server
-const httpServer = createServer(app);
-const io = new Server(httpServer);
-
-io.on("connection", (socket) => {
-  console.log(`User connected: user id - ${socket.id}`);
-});
 
 connectToDatabase()
   .then(() => {
