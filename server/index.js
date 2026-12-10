@@ -24,7 +24,11 @@ const port = process.env.PORT || 3333;
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://ichgramm.vercel.app/"],
+    origin: [
+      "http://localhost:5173",
+      "https://ichgramm.vercel.app/",
+      "https://ichgramm-1cro.onrender.com",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
