@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import type { User } from "./authSlice";
-import { fetchUrl } from "../../variables/commonVariables";
+import api from "../../rootUrl";
 
 interface SearchState {
   results: User[];
@@ -23,7 +23,7 @@ export const searchUsers = createAsyncThunk<
   { rejectValue: string }
 >("search/searchUsers", async (query, { rejectWithValue, signal }) => {
   try {
-    const response = await axios.get(`${fetchUrl}/users/search`, {
+    const response = await api.get("/users/search", {
       params: { q: query },
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,

@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { UpdateUserTypes } from "../../pages/profile/edit";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
+import api from "../../rootUrl";
 
 const savedToken = localStorage.getItem("token");
 
@@ -31,16 +31,12 @@ export const updateUserProfile = createAsyncThunk<
       formData.append("image", payload.data.avatar[0]);
     }
 
-    const response = await axios.put(
-      `${fetchUrl}/update-user/${payload.userId}`,
-      formData,
-      {
-        method: "PUT",
-        headers: {
-          authorization: `Bearer ${savedToken}`,
-        },
+    const response = await api.put(`/update-user/${payload.userId}`, formData, {
+      method: "PUT",
+      headers: {
+        authorization: `Bearer ${savedToken}`,
       },
-    );
+    });
 
     return response.data;
   } catch (err) {

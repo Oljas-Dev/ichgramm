@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
 import type { FollowTypes } from "../slices/followSlice";
+import api from "../../rootUrl";
 
 const savedToken = localStorage.getItem("token");
 
@@ -11,7 +11,7 @@ export const currentFollowers = createAsyncThunk<
   { rejectValue: string }
 >("users/currentFollowers", async (payload, thunkApi) => {
   try {
-    const response = await axios.get(`${fetchUrl}/followers/${payload}`, {
+    const response = await api.get(`/followers/${payload}`, {
       headers: {
         Authorization: `Bearer ${savedToken}`,
       },
@@ -34,8 +34,8 @@ export const followUser = createAsyncThunk<
   { rejectValue: string }
 >("users/follow", async (payload, thunkApi) => {
   try {
-    const response = await axios.post(
-      `${fetchUrl}/follow/${payload}`,
+    const response = await api.post(
+      `/follow/${payload}`,
       {},
       {
         headers: {
@@ -61,7 +61,7 @@ export const unfollowUser = createAsyncThunk<
   { rejectValue: string }
 >("users/unfollow", async (payload, thunkApi) => {
   try {
-    const response = await axios.delete(`${fetchUrl}/unfollow/${payload}`, {
+    const response = await api.delete(`/unfollow/${payload}`, {
       headers: {
         Authorization: `Bearer ${savedToken}`,
       },

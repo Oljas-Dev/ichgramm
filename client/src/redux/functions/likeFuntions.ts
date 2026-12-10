@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { type LikeTypes } from "../slices/likeSlice";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
+import api from "../../rootUrl";
 
 const savedToken = localStorage.getItem("token");
 
@@ -11,8 +11,8 @@ export const likePost = createAsyncThunk<
   { rejectValue: string }
 >("post/like", async (postId, thunkApi) => {
   try {
-    const response = await axios.post(
-      `${fetchUrl}/like/${postId}`,
+    const response = await api.post(
+      `/like/${postId}`,
       {},
       {
         headers: {
@@ -39,7 +39,7 @@ export const dislikePost = createAsyncThunk<
   { rejectValue: string }
 >("post/dislike", async (payload, thunkApi) => {
   try {
-    const response = await axios.delete(`${fetchUrl}/dislike/${payload}`, {
+    const response = await api.delete(`/dislike/${payload}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${savedToken}`,

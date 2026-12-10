@@ -1,8 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { accumulatedDataTypes, Post } from "../slices/postsSlice";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
 import type { currentPostType } from "../../types/projectTypes";
+import api from "../../rootUrl";
 
 export const fetchAllPosts = createAsyncThunk<
   Post[],
@@ -10,7 +10,7 @@ export const fetchAllPosts = createAsyncThunk<
   { rejectValue: string }
 >("loader/fetchAllPosts", async (payload, thunkApi) => {
   try {
-    const response = await axios.get(`${fetchUrl}/${payload}/all`, {
+    const response = await api.get(`/${payload}/all`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -34,7 +34,7 @@ export const fetchProfilePage = createAsyncThunk<
   { rejectValue: string }
 >("loader/fetchProfilePage", async (payload, thunkApi) => {
   try {
-    const response = await axios.get(`${fetchUrl}/profilePage/${payload}`);
+    const response = await api.get(`/profilePage/${payload}`);
 
     return response.data.accumulatedData;
   } catch (err) {
@@ -53,7 +53,7 @@ export const fetchPostById = createAsyncThunk<
   { rejectValue: string }
 >("loader/postById", async (payload, thunkApi) => {
   try {
-    const response = await axios.get(`${fetchUrl}/posts/${payload}`, {
+    const response = await api.get(`/posts/${payload}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
@@ -77,7 +77,7 @@ export const deletePost = createAsyncThunk<
   { rejectValue: string }
 >("posts/deletePost", async (postId, { rejectWithValue }) => {
   try {
-    await axios.delete(`${fetchUrl}/posts/${postId}`, {
+    await api.delete(`/posts/${postId}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
