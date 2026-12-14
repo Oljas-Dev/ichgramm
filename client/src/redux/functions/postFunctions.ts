@@ -17,6 +17,8 @@ export const fetchAllPosts = createAsyncThunk<
       },
     });
 
+    console.log(response.data);
+
     return response.data;
   } catch (err) {
     if (axios.isAxiosError(err)) {

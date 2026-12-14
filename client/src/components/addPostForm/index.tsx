@@ -33,6 +33,7 @@ import { ErrorP, PicturePlaceholder } from "../../styles/common";
 import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
 import { closeModal } from "../../redux/slices/modalSlice";
 import { AvatarImage, ProfileRowContainer } from "../profileRow/styles";
+import api from "../../rootUrl";
 
 interface AddPostFormProps {
   handleSubmit: UseFormHandleSubmit<CreatePostFormValues>;
@@ -71,18 +72,14 @@ export default function AddPostForm({
     formData.append("image", data.image[0]);
 
     try {
-      const response = await fetch("http://localhost:3333/posts/create", {
-        method: "POST",
+      const response = await api.get(`/posts/create`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-        body: formData,
       });
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to create post");
+      if (!response) {
+        throw new Error("Failed to create post");
       }
 
       toast.success("Post was created!");
