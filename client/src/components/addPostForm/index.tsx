@@ -72,7 +72,7 @@ export default function AddPostForm({
     formData.append("image", data.image[0]);
 
     try {
-      const response = await api.get(`/posts/create`, {
+      const response = await api.post(`/posts/create`, formData, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
