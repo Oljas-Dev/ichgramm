@@ -4,6 +4,7 @@ import { processPostImage } from "../helpers/imageProcessing.js";
 import { uploadToS3, deleteFromS3 } from "../helpers/s3.js";
 import upload from "../config/multer.js";
 import Post from "../models/Post.js";
+import router from "./updateUser.js";
 
 router.post(
   "/create",
@@ -74,6 +75,8 @@ router.post(
     }
   },
 );
+
+export default router;
 
 // import express from "express";
 // import { randomUUID } from "crypto";
