@@ -36,8 +36,19 @@ router.get("/all", authenticateJWT, async (req, res) => {
 
     const postsWithUrls = await Promise.all(
       allPosts.map(async (post) => {
-        const imageUrl = post.image?.startsWith("posts/")
-          ? await getImageUrl(post.image)
+        // Support both old and new image structures
+        const fullImageKey =
+          typeof post.image === "string" ? post.image : post.image?.full;
+
+        const thumbnailKey =
+          typeof post.image === "string" ? post.image : post.image?.thumbnail;
+
+        const thumbnailUrl = thumbnailKey?.startsWith("posts/")
+          ? await getImageUrl(thumbnailKey)
+          : null;
+
+        const imageUrl = fullImageKey?.startsWith("posts/")
+          ? await getImageUrl(fullImageKey)
           : null;
 
         const avatarUrl = post.user?.avatar?.startsWith("avatars/")
@@ -47,6 +58,7 @@ router.get("/all", authenticateJWT, async (req, res) => {
         return {
           ...post,
           imageUrl,
+          thumbnailUrl,
           isOwner: post.user?._id.toString() === currentUserId,
           isFollowing: followedUserIds.has(post.user?._id.toString()),
           user: post.user

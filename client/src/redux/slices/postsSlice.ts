@@ -15,6 +15,7 @@ export interface Post {
   description: string;
   image: string;
   imageUrl: string;
+  thumbnailUrl: string;
   likes: LikeTypes[];
   isFollowing: boolean;
   user: User;

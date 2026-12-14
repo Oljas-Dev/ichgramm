@@ -4,8 +4,14 @@ const postSchema = mongoose.Schema(
   {
     description: { type: String, required: true, trim: true },
     image: {
-      type: String,
-      required: true,
+      full: {
+        type: String,
+        required: true,
+      },
+      thumbnail: {
+        type: String,
+        required: true,
+      },
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,

@@ -5,7 +5,6 @@ import Like from "../models/Like.js";
 import Follow from "../models/Follow.js";
 import authenticateJWT from "../middleware/authMiddleware.js";
 import { getImageUrl } from "../helpers/s3.js";
-
 import mongoose from "mongoose";
 
 const router = express.Router();
@@ -32,11 +31,15 @@ router.get("/:postId", authenticateJWT, async (req, res) => {
       });
     }
 
-    const imageUrl = post.image.startsWith("posts/")
-      ? await getImageUrl(post.image)
+    // Support both old and new image structures
+    const fullImageKey =
+      typeof post.image === "string" ? post.image : post.image?.full;
+
+    const imageUrl = fullImageKey?.startsWith("posts/")
+      ? await getImageUrl(fullImageKey)
       : null;
 
-    const avatarUrl = post.user.avatar?.startsWith("avatars/")
+    const avatarUrl = post.user?.avatar?.startsWith("avatars/")
       ? await getImageUrl(post.user.avatar)
       : null;
 
@@ -48,7 +51,7 @@ router.get("/:postId", authenticateJWT, async (req, res) => {
       Like.find({ postId }),
       Follow.exists({
         follower: currentUserId,
-        following: post.user._id,
+        following: post.user?._id,
       }),
     ]);
 
@@ -73,14 +76,16 @@ router.get("/:postId", authenticateJWT, async (req, res) => {
     const postWithComments = {
       ...post.toObject(),
       imageUrl,
-      user: {
-        ...post.user.toObject(),
-        avatarUrl,
-      },
+      user: post.user
+        ? {
+            ...post.user.toObject(),
+            avatarUrl,
+          }
+        : null,
       comments: commentsWithUrls,
       likes,
       isFollowing: Boolean(isFollowing),
-      isOwner: post.user._id.toString() === currentUserId.toString(),
+      isOwner: post.user?._id.toString() === currentUserId.toString(),
     };
 
     return res.status(200).json({
