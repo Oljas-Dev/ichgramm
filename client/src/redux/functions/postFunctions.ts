@@ -38,6 +38,8 @@ export const fetchProfilePage = createAsyncThunk<
   try {
     const response = await api.get(`/profilePage/${payload}`);
 
+    console.log(response.data.accumulatedData);
+
     return response.data.accumulatedData;
   } catch (err) {
     if (axios.isAxiosError(err)) {
