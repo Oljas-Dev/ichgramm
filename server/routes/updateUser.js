@@ -50,17 +50,11 @@ router.put(
       });
 
       if (req.file) {
-        const extension = {
-          "image/jpeg": "jpg",
-          "image/png": "png",
-          "image/webp": "webp",
-        }[req.file.mimetype];
+        const avatarFile = await processAvatarImage(req.file.buffer);
 
-        const avatarFile = await processAvatarImage(req.file);
+        newAvatarKey = `avatars/${userId}/${randomUUID()}.webp`;
 
-        newAvatarKey = `avatars/${userId}/${randomUUID()}.${extension}`;
-
-        await uploadToS3(avatarFile, newAvatarKey);
+        await uploadToS3(avatarFile, newAvatarKey, "image/webp");
 
         updatedUser.avatar = newAvatarKey;
       }

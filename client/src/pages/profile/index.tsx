@@ -75,14 +75,14 @@ export default function ProfilePage() {
 
       <PicturesContainer>
         {pictures?.map((picture: currentPostType) => {
-          if (!picture.imageUrl) return "Did not get image url";
+          if (!picture.thumbnailUrl) return "Did not get image url";
           return (
             <Link
               to="#"
               onClick={() => handlePost(picture._id)}
               key={picture._id}
             >
-              <ImageContainer src={picture.imageUrl} alt={picture._id} />
+              <ImageContainer src={picture.thumbnailUrl} alt={picture._id} />
             </Link>
           );
         })}

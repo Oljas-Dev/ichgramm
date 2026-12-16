@@ -15,6 +15,7 @@ export interface currentPostType {
   description: string;
   image: string;
   imageUrl: string | null;
+  thumbnailUrl: string | null;
   likes: LikeTypes[];
   comments: commentsTypes[];
   createdAt: string;

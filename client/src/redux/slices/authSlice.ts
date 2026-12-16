@@ -4,7 +4,7 @@ import {
   type PayloadAction,
 } from "@reduxjs/toolkit";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
+import api from "../../rootUrl";
 
 export interface User {
   username: string;
@@ -39,7 +39,7 @@ export const getUser = createAsyncThunk<User, string, { rejectValue: string }>(
   "auth/user",
   async (token, thunkApi) => {
     try {
-      const response = await axios.get<User>(`${fetchUrl}/user/current`, {
+      const response = await api.get<User>("/user/current", {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

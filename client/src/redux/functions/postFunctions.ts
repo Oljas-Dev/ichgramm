@@ -17,8 +17,6 @@ export const fetchAllPosts = createAsyncThunk<
       },
     });
 
-    console.log(response.data);
-
     return response.data;
   } catch (err) {
     if (axios.isAxiosError(err)) {
@@ -37,8 +35,6 @@ export const fetchProfilePage = createAsyncThunk<
 >("loader/fetchProfilePage", async (payload, thunkApi) => {
   try {
     const response = await api.get(`/profilePage/${payload}`);
-
-    console.log(response.data.accumulatedData);
 
     return response.data.accumulatedData;
   } catch (err) {

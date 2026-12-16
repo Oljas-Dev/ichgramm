@@ -45,8 +45,6 @@ export default function EditProfile() {
   const navigate = useNavigate();
 
   const submit: SubmitHandler<UpdateUserTypes> = async (data) => {
-    console.log("Client data: ", data);
-
     try {
       await dispatch(
         updateUserProfile({

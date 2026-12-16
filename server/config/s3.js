@@ -30,6 +30,8 @@ export const uploadToS3 = async (buffer, key, contentType) => {
 };
 
 export const getImageUrl = async (key) => {
+  console.log("S3 object key:", JSON.stringify(key));
+
   const command = new GetObjectCommand({
     Bucket: BUCKET_NAME,
     Key: key,

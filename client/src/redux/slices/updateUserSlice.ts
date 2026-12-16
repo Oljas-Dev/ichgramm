@@ -31,8 +31,6 @@ export const updateUserProfile = createAsyncThunk<
       formData.append("image", payload.data.avatar[0]);
     }
 
-    console.log("Formdata in slice: ", formData);
-
     const response = await api.put(`/update-user/${payload.userId}`, formData, {
       method: "PUT",
       headers: {

@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
 import toast from "react-hot-toast";
 import type { ApiError } from "../../pages/auth/register";
 import { fetchPostById } from "../../redux/functions/postFunctions";
+import api from "../../rootUrl";
 
 interface postCommentTypes {
   postComment: string;
@@ -36,7 +37,7 @@ export default function AddPostComment({
     const comment = data.postComment;
 
     try {
-      await axios.post(`${fetchUrl}/comment/${userId}`, {
+      await api.post(`/comment/${userId}`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,

@@ -92,7 +92,6 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
   const { identifier, password } = req.body;
-  console.log(identifier, " just logged in");
 
   const userIdentifier = await User.findOne({
     $or: [
@@ -139,6 +138,7 @@ router.post("/login", async (req, res) => {
       { expiresIn: "2h" },
     );
 
+    console.log(identifier, " just logged in");
     res.status(200).json({ message: "Successfull login", token });
   } catch (err) {
     console.error("Login error:", err);

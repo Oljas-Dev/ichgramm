@@ -10,6 +10,7 @@ export const processAvatarImage = async (buffer) => {
       withoutEnlargement: true,
     })
     .webp()
+    .webp({ quality: 80 })
     .toBuffer();
 
   return avatar;
