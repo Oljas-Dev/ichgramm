@@ -7,7 +7,6 @@ import {
 } from "../currentPost/styles";
 import emojiIcon from "./../../assets/emojiBtn.svg";
 import axios from "axios";
-import { fetchUrl } from "../../variables/commonVariables";
 import { useAppDispatch, useAppSelector } from "../../hooks/hooks";
 import toast from "react-hot-toast";
 import type { ApiError } from "../../pages/auth/register";
